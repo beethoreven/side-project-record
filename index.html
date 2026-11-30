@@ -1,4 +1,5 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur Shen AI Side Projects</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -246,6 +247,9 @@ main { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
   text-transform: uppercase;
   color: var(--ink-faint);
 }
+.motive { padding: 16px 18px; background: var(--surface-alt); border: 1px solid var(--rule-strong); border-radius: 3px; }
+.why { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
+.why ol { margin: 0; padding-left: 22px; }
 ul.points { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .points li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
 .points li::before {
@@ -472,6 +476,19 @@ body[data-lang="zh"] .en { display: none !important; }
           </p>
           <ul class="tags"><li class="tag">Google Sheets API</li><li class="tag">Service Account</li><li class="tag">Google Identity Services</li><li class="tag">JWT</li><li class="tag">git submodule</li></ul>
         </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>Board games and murder mystery games (call them "paper games" here) have rarely had software to support them. Complex mechanics with many variables are simply not achievable when players or a game master have to run everything by hand.</p>
+            <p>This limits how entertaining paper games can be, and video games will always find it easier to break past such limits. But what players want from paper games is the interaction of experiencing a game together with friends.</p>
+            <p>Building tools like this used to cost too much to become common practice. I took the lead in trying it with my own original murder mystery game "fireless war", breaking through the limits on operating complex mechanics and opening up more possibilities for this kind of game.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>過去的桌遊或劇本殺遊戲（我們簡稱它們為紙本遊戲），鮮少有軟體工具輔助，因此遇到多變數的複雜機制，光靠玩家或主持人操作，是無法達成的。</p>
+            <p>這其實限制了紙本遊戲的娛樂性上限，電子遊戲永遠更容易突破這類問題。但玩家想要在紙本遊戲享受的，其實是與朋友一同體驗遊戲的互動性。</p>
+            <p>過去這類工具的開發成本過高，因此不容易形成常態，我嘗試在自己的原創劇本殺遊戲「無火戰爭」上，率先導入這個做法，突破複雜機制的操作限制，讓這類遊戲有更多發展的可能性。</p>
+          </div>
+        </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
           <ul class="points en" lang="en">
@@ -510,6 +527,21 @@ body[data-lang="zh"] .en { display: none !important; }
             <span class="zh" lang="zh">將簡體中文 PDF 轉換為繁體中文的工具</span>
           </p>
           <ul class="tags"><li class="tag">RapidOCR</li><li class="tag">OpenCC s2twp</li><li class="tag">Gemini / Claude</li><li class="tag">PostgreSQL</li><li class="tag">SwiftUI</li><li class="tag">.NET 8 WPF</li></ul>
+        </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>In Taiwan, over 99.5% of murder mystery scripts come from authors in China and are written in Simplified Chinese. Their writing and entertainment value have their strengths, but some problems are hard to solve:</p>
+            <ol><li>Not everyone in Taiwan can read Simplified Chinese.</li><li>When a text has typos or logical errors, the publisher provides errata, but the printed copies can't be changed.</li><li>Murder mystery studios can hardly adapt a script to their own costumes or props.</li></ol>
+            <p>So studios that pursue quality service digitize the Simplified Chinese scripts into Traditional Chinese, edit them, and then output them again. But the traditional process is extremely time-consuming, taking weeks or even months.</p>
+            <p>I have run a Traditional Chinese conversion support team for years and kept improving the process. With this tool, we can cut the time to around 40% of what it used to be, making the work much easier for the people doing it. I hope this also makes studios more willing to raise their service quality.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>在台灣，99.5%以上的劇本殺文本來自於中國作者，內容都是由簡體中文撰寫。文筆和娛樂性固然有其優秀之處，但有些問題其實難以解決：</p>
+            <ol><li>台灣人不一定都能讀懂簡體中文。</li><li>文本若有錯字，或者邏輯上的錯誤，發行會提供勘誤內容，但已印製的文本無法修改。</li><li>劇本殺服務的工作室難以因應店家服裝或道具調整劇本內容。</li></ol>
+            <p>因此，追求優質服務的店家，會將簡體中文的劇本電子化成繁體中文，修編後再輸出，但傳統的繁化流程極其費時，需要數週甚至數月才能夠完成。</p>
+            <p>我經營繁化支援團隊已有多年，持續在改善繁化流程，藉由這個工具的輔助，我們可以將所需時間縮短到原本的40%左右，大幅降低處理者的困難度，也希望因此提升店家拉高服務品質的意願。</p>
+          </div>
         </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
@@ -552,6 +584,19 @@ body[data-lang="zh"] .en { display: none !important; }
           </p>
           <ul class="tags"><li class="tag">PostgreSQL</li><li class="tag">Render</li><li class="tag">Neon</li><li class="tag">Cloudflare Workers</li><li class="tag">Brevo</li><li class="tag">LINE bot</li></ul>
         </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>Because a murder mystery game needs a studio's private room and a game master to help run it, it is a kind of time-slot-based service. In the past, most studios used the SimplyBook.me system for reservations. Its business statistics in particular are powerful, and it is inexpensive. Its interface, however, was not designed for murder mystery games: its features focus on general use, and it is hard to customize deeply for how each studio operates.</p>
+            <p>The idea behind boo-king-king is that everything in it can meet the needs of murder mystery services. Since studios choose differently on certain features (whether a deposit is required, whether a game master must be assigned, and so on), we can adjust the system into a customized structure to fit each studio, and adapt it at any time as needs change.</p>
+            <p>It is now in trial with our partners, completely free of charge.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>劇本殺遊戲因為需要店家的獨立包廂空間及主持人協助流程進行，因此算是一種時段制服務。在過去，多數店家都使用SimplyBook.me系統來提供預定協助。尤其在商務統計上，SimplyBook.me功能強大且收費低廉。唯獨在介面上，它不是設計給劇本殺遊戲使用的系統，它的功能著重在通用性上，而且難以針對各店家的營運方式深度客製。</p>
+            <p>步經徑預約系統，它的初衷是所有內容都能滿足劇本殺服務需求，且基於店家在特定功能上的選擇差異（是否需要支付訂金、是否需要指定主持人……等），我們可以依店家需求，將系統調整成客製化的結構，也完全可以因應需求隨時調整。</p>
+            <p>目前合作對象試用中，費用完全免費。</p>
+          </div>
+        </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
           <ul class="points en" lang="en">
@@ -591,15 +636,32 @@ body[data-lang="zh"] .en { display: none !important; }
           </p>
           <ul class="tags"><li class="tag">LINE Messaging API</li><li class="tag">Web admin console</li></ul>
         </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>A LINE group is limited to 500 members, and a murder mystery group that makes communication easy has more than 20 new people trying to join every month. Some members lose interest but don't leave on their own, so about a year after a group is created, it starts filling up with inactive members.</p>
+            <p>For a group of several hundred people, managing members to keep the group lively has always been difficult. Even with rules for clearing out inactive members, most of the work was still done by hand.</p>
+            <p>We used to rely on a LINE bot called join.arashiy.net to count members' messages and help us clean up. Over the past two years, its service did let us keep the group well organized. But it worked more like us writing our rules to fit the way the bot is used, and I always wanted to break through that.</p>
+            <p>group-judge solves the customization problems we faced, and it is simpler to operate than join.arashiy.net. Although join.arashiy.net isn't expensive, group-judge being free also eases the pressure on the admins, who help without pay.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>LINE群組的成員上限是500人，而便於交流的劇本殺群組，每個月都會有20人以上的新成員嘗試加入。有些成員開始倦怠但不會主動退出群組，大概在群組創立一年後，就開始充斥著許多閒置成員。</p>
+            <p>對於數百人的群組來說，管理成員來確保群組活絡一直都是一個困難的事情。即使訂定了一些整理規範，多數操作都還是手動執行。</p>
+            <p>過去我們使用「揪揪」這個LINE bot系統協助清點成員的訊息量並加以整理，在過去兩年間，確實透過它的服務，成功對群組進行良好的整理。只機制上更像是「我們配合揪揪的使用方式」來訂定規則，一直想突破這個問題。</p>
+            <p>小判官系統解決了我們遇到的客製化問題，且操作比揪揪更單純。雖然揪揪收費並不昂貴，但小判官的免費設計也降低了無償協助的管理員壓力。</p>
+          </div>
+        </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
           <ul class="points en" lang="en">
             <li>Integrated the LINE Messaging API to track member joins, leaves and monthly activity, and built a web admin console.</li>
             <li>Migrated off a paid third-party bot without losing activity history.</li>
+            <li>Replied instead of pushing messages, and estimated the database's monthly awake time to cut back writes past a threshold, keeping the service within free quotas.</li>
           </ul>
           <ul class="points zh" lang="zh">
             <li>串接 LINE Messaging API，追蹤成員加入、退出與每月活躍度，並建置網頁管理後台。</li>
             <li>從付費的第三方機器人遷移出來，且不遺失歷史活躍紀錄。</li>
+            <li>以回覆代替推播，並估算資料庫每月被喚醒的時間、到門檻就減少寫入，讓服務維持在免費額度內。</li>
           </ul>
         </div>
         <div class="links">
@@ -631,6 +693,17 @@ body[data-lang="zh"] .en { display: none !important; }
             <span class="zh" lang="zh">記錄寶寶副食品的 Android App</span>
           </p>
           <ul class="tags"><li class="tag">Flutter</li><li class="tag">Google Drive API</li><li class="tag">AES-256-GCM</li><li class="tag">Flask</li><li class="tag">PostgreSQL</li><li class="tag">git submodule</li></ul>
+        </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>Being the parent of a newborn is one of the greatest roles in the world. From around 4 months old, babies need to go through a stage of testing first foods for allergies. Which foods the baby likes, and which cause allergies, diarrhea and other reactions, are all things parents want to record. But we couldn't find a simple app that met our needs for this.</p>
+            <p>mama-fufood solves just one simple problem: recording a baby's reactions to first foods as data. We added formulas calculated from the records to summarize how the baby responds to each food. We also keep stressing that there is no official or published evidence behind them, and that parents must turn to a doctor for any uncomfortable reaction. We hope this helps new parents keep records easily and eases the anxiety that messy data brings.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>新生兒的父母是世上最偉大的身份之一。而在寶寶4個月大左右開始，會需要經歷副食品試敏的階段。什麼食材寶寶喜歡，什麼食材會造成過敏或腹瀉等狀況，都希望能夠被記錄。但我們找不到單純又符合需求的APP可進行相關紀錄。</p>
+            <p>媽媽記副食品只解決一個單純的問題：數據化地記錄寶寶食用副食品的反應。我們加入了基於紀錄計算的公式，來整理寶寶對食材的反應。也持續強調這沒有官方或文獻佐證，若有任何不適反應必須向醫生求助。希望這樣能幫助新生父母便於紀錄，降低雜亂資料帶來的焦慮感。</p>
+          </div>
         </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
@@ -676,6 +749,19 @@ body[data-lang="zh"] .en { display: none !important; }
             <span class="zh" lang="zh">一天一篇，可以放圖片與影片的日記 Android App</span>
           </p>
           <ul class="tags"><li class="tag">Flutter</li><li class="tag">Flask</li><li class="tag">PostgreSQL</li><li class="tag">Render</li><li class="tag">GitHub Releases</li><li class="tag">git submodule</li></ul>
+        </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>Some people who treasure the little moments of life wish they could record every one of them, with photos, videos or words. They usually have one thing in common: their phones are always full of photos and videos.</p>
+            <p>Diary and note apps with all kinds of text features have long existed. What All Moment Diary wants to solve is making recording effortless. We designed several mechanisms to keep the app's own footprint in check, and photos and videos can be stored in the cloud so they don't take up phone space, making it easy to write a diary without worrying that it will fill up the phone.</p>
+            <p>Photos and videos still need to be tidied regularly by the user, though; that is outside our scope.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>有些重視生活點滴的人，恨不得將生活的每一個片段，都透過拍照、錄影、或撰寫文字記錄下來。而這些人通常都有一個特質：手機常態都被照片或影片塞爆。</p>
+            <p>早就有人開發過有多種文字功能的日記或筆記APP，而全心日記想解決的，是輕鬆記錄這件事。我們用了多種機制設計，盡量控制這個APP本身佔據的容量，圖片與影片也可以放上雲端、不佔手機空間，藉此來使撰寫日記這件事變得輕鬆，不必擔心日記塞爆手機。</p>
+            <p>但照片或影片還是要使用者定期整理，這不在我們功能範疇上。</p>
+          </div>
         </div>
         <div>
           <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
