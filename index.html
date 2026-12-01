@@ -446,8 +446,8 @@ body[data-lang="zh"] .en { display: none !important; }
       <span>
         <span class="en" lang="en">GitHub </span><span class="zh" lang="zh">GitHub </span><a href="https://github.com/beethoreven?tab=repositories&q=&type=&language=&sort=name" target="_blank" rel="noopener">github.com/beethoreven</a>
       </span>
-      <span class="en" lang="en">6 projects · 5 live demos</span>
-      <span class="zh" lang="zh">6 個專案 · 5 個展示</span>
+      <span class="en" lang="en">7 projects · 5 live demos</span>
+      <span class="zh" lang="zh">7 個專案 · 5 個展示</span>
     </div>
   </header>
 
@@ -460,6 +460,7 @@ body[data-lang="zh"] .en { display: none !important; }
       <li><a href="#group-judge"><span class="n"><span class="en" lang="en">group-judge</span><span class="zh" lang="zh">小判官</span></span><span class="s"><span class="en" lang="en">小判官</span><span class="zh" lang="zh">group-judge</span></span></a></li>
       <li><a href="#mama-fufood"><span class="n"><span class="en" lang="en">mama-fufood</span><span class="zh" lang="zh">媽媽記副食品</span></span><span class="s"><span class="en" lang="en">媽媽記副食品</span><span class="zh" lang="zh">mama-fufood</span></span></a></li>
       <li><a href="#all-mo-diary"><span class="n"><span class="en" lang="en">all-mo-diary</span><span class="zh" lang="zh">全心日記</span></span><span class="s"><span class="en" lang="en">全心日記</span><span class="zh" lang="zh">all-mo-diary</span></span></a></li>
+      <li><a href="#cam-board"><span class="n"><span class="en" lang="en">cam-board</span><span class="zh" lang="zh">鄉民看板</span></span><span class="s"><span class="en" lang="en">鄉民看板</span><span class="zh" lang="zh">cam-board</span></span></a></li>
     </ul>
   </nav>
 
@@ -792,6 +793,67 @@ body[data-lang="zh"] .en { display: none !important; }
         </div>
       </div>
       <figure class="shot"><img src="img/all-mo-diary.png" alt="all-mo-diary editor screen / 全心日記編輯畫面" loading="lazy"></figure>
+    </article>
+
+    <article class="project" id="cam-board">
+      <div class="content">
+        <div class="head">
+          <span class="eyebrow"><span class="en" lang="en">鄉民看板</span><span class="zh" lang="zh">cam-board</span></span>
+          <h2><span class="en" lang="en">cam-board</span><span class="zh" lang="zh">鄉民看板</span></h2>
+          <p class="desc">
+            <span class="en" lang="en">An Android and macOS app pair that turns a phone into a whiteboard camera, for computers to watch live and save as notes.</span>
+            <span class="zh" lang="zh">把手機當成白板鏡頭，讓電腦同步觀看並存成筆記的 Android＋macOS App</span>
+          </p>
+          <ul class="tags"><li class="tag">Flutter</li><li class="tag">WebRTC</li><li class="tag">WebSocket</li><li class="tag">mDNS</li><li class="tag">GitHub Releases</li><li class="tag">git submodule</li></ul>
+        </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en">
+            <p>The idea behind this tool was simple: I wanted to teach a course, but the place had no whiteboard.</p>
+            <p>I had a projector. I could use any drawing software, design slides, or buy a drawing tablet, but none of them felt as interactive as writing on a whiteboard.</p>
+            <p>So I designed cam-board. All I need to do is set up my phone, and what its camera sees is projected to the viewer side through the concept of a "board". Any sheet of paper can be my whiteboard. Students can watch the board at the same time, and I also made a capture feature that can save important moments straight to their computers as notes at any time.</p>
+            <p>This could be done by chaining together many existing tools, but making it convenient, so that anyone without a technical background can pick it up, is the purpose of my design.</p>
+          </div>
+          <div class="why zh" lang="zh">
+            <p>開發這個工具的初衷很單純，我想講課，但場地沒有白板。</p>
+            <p>我有投影機，我可以用任何繪圖軟體輔助，設計簡報，或者買一塊手寫板，但是都沒有手寫白板時那種互動感強。</p>
+            <p>於是設計了鄉民看板這個工具，我只要架設手機，相機拍攝的畫面會透過『看板』這個概念投影到『看板的鄉民』端，任何一張手寫紙都可以是我的白板。學員可以同步觀看這個看板，我還做了一個抄錄功能，隨時可以將重要的畫面直接存到學員的電腦上作為筆記。</p>
+            <p>雖然這件事可以透過很多現有工具串接完成，但使其便利操作，讓任何一個非科技人都能上手使用，是我設計的宗旨。</p>
+          </div>
+        </div>
+        <div>
+          <span class="label"><span class="en" lang="en">What I built</span><span class="zh" lang="zh">實作內容</span></span>
+          <ul class="points en" lang="en">
+            <li>Made the phone itself the server: it announces itself on the local network and exchanges connection details with the computer, then video flows peer to peer, with no external server or internet needed.</li>
+            <li>Sent messages and photos over TCP so they arrive complete, and video over UDP first for low latency, with TCP kept as a backup path. Each connection detects a stall and rebuilds on its own: messages resume the same viewing session by token and resend photos, and video rebuilds without restarting the camera. Verified by tests on real devices that break the connections on purpose.</li>
+            <li>Bypassed video compression for captures by sending the camera's raw image data, and moved color conversion and file encoding to the computer, saving the phone 1.2 to 1.7 seconds per photo.</li>
+            <li>Encrypted messages and photos with a temporary key generated at each registration, and accepted connections only from the local network. Also limited the number of connections and message size, so memory can't be flooded.</li>
+            <li>Extracted the connection and interaction rules into a package shared by both apps, independent of network, camera and windows, so they can be tested automatically without real devices.</li>
+          </ul>
+          <ul class="points zh" lang="zh">
+            <li>手機本身就是伺服器：在區域網路上廣播自己，與電腦交換連線資訊後，畫面以點對點直接傳輸，不需要任何外部伺服器或網際網路。</li>
+            <li>訊息與照片走TCP，確保完整送達；視訊優先走UDP以求即時，並保留TCP作為備用路徑。兩條連線各自偵測卡住並重建：訊息以代號接回原本的觀看並補送照片，視訊重建時不重開鏡頭。另以實機測試刻意弄斷連線來驗證。</li>
+            <li>抄錄時略過視訊壓縮，直接傳送鏡頭的原始影像資料，色彩轉換與存成圖檔都移到電腦端，省下手機每張1.2至1.7秒的處理時間。</li>
+            <li>訊息與照片以每次註冊產生的臨時金鑰加密，並只接受區域網路的連線；另限制連線數與訊息大小，避免記憶體被灌爆。</li>
+            <li>把連線與操作規則抽成兩端共用的套件，不依賴網路、鏡頭與視窗，不需要實際裝置就能自動測試。</li>
+          </ul>
+        </div>
+        <div class="links">
+          <div class="link-row en" lang="en">
+            <a class="btn" href="https://cam-board.github.io/cam-board-web/" target="_blank" rel="noopener">Open download page <span aria-hidden="true">↗</span></a>
+            <span class="url">cam-board.github.io/cam-board-web</span>
+          </div>
+          <div class="link-row zh" lang="zh">
+            <a class="btn" href="https://cam-board.github.io/cam-board-web/" target="_blank" rel="noopener">開啟下載頁 <span aria-hidden="true">↗</span></a>
+            <span class="url">cam-board.github.io/cam-board-web</span>
+          </div>
+          <div class="link-row">
+            <span class="repo-k">Meta repo</span>
+            <a class="repo-url" href="https://github.com/beethoreven/cam-board" target="_blank" rel="noopener">github.com/beethoreven/cam-board</a>
+          </div>
+        </div>
+      </div>
+      <figure class="shot"><img src="img/cam-board.png" alt="cam-board phone and Mac app screens / 鄉民看板與看板的鄉民操作畫面" loading="lazy"></figure>
     </article>
   </main>
 
