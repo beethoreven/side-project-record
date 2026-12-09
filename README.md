@@ -71,7 +71,7 @@ python3 -m http.server 8000
 展示影片轉成 H.264 的 MP4（720p 左右），放成 `video/<專案 id>.mp4`，再從影片截一張畫面當封面：
 
 ```bash
-ffmpeg -i 原始影片 -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -c:a aac -b:a 96k -movflags +faststart video/<專案 id>.mp4
+ffmpeg -i 原始影片 -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -an -movflags +faststart video/<專案 id>.mp4
 ```
 
 ```bash
@@ -161,7 +161,7 @@ Give the new project's `<article class="project">` three attributes, using the k
 Convert the demo video to an H.264 MP4 (around 720p) saved as `video/<project id>.mp4`, then grab one frame as its poster:
 
 ```bash
-ffmpeg -i source-video -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -c:a aac -b:a 96k -movflags +faststart video/<project id>.mp4
+ffmpeg -i source-video -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -an -movflags +faststart video/<project id>.mp4
 ```
 
 ```bash
