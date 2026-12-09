@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur Shen AI Side Projects</title>
@@ -71,6 +73,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Classes below set display, which would beat the browser's own [hidden] rule. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -174,8 +178,44 @@ h1 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -.01em; max-width: 20ch;
 }
 .meta a { font-weight: 500; }
 
+/* ---------- filters ---------- */
+.filters { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.cats button {
+  font: 600 14px/1 var(--sans);
+  color: var(--ink-soft);
+  background: var(--surface-alt);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.cats button:hover { color: var(--ink); border-color: var(--rule-strong); }
+.cats button[aria-pressed="true"] { background: var(--goose); border-color: var(--goose-line); color: var(--on-goose); }
+.cats .num, .picked { font-family: var(--mono); font-size: 12px; font-weight: 500; margin-left: 6px; opacity: .75; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.fgroup > .label { flex: none; min-width: 7.5em; }
+details.fgroup { display: block; }
+details.fgroup summary { cursor: pointer; width: fit-content; }
+details.fgroup .chips { margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: 500 12px/1.5 var(--mono);
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 3px 11px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
+.clear { font: 600 12.5px/1 var(--sans); color: var(--accent); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.empty { padding: 32px; text-align: center; color: var(--ink-soft); background: var(--surface); border: 1px dashed var(--rule-strong); border-radius: 3px; }
+
 /* ---------- index ---------- */
-nav.index { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+nav.index { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 .index ul {
   list-style: none;
   margin: 0;
@@ -416,10 +456,30 @@ body[data-lang="zh"] .en { display: none !important; }
       <span>
         <span class="en" lang="en">GitHub </span><span class="zh" lang="zh">GitHub </span><a href="https://github.com/beethoreven?tab=repositories&q=&type=&language=&sort=name" target="_blank" rel="noopener">github.com/beethoreven</a>
       </span>
-      <span class="en" lang="en">7 projects · 5 live demos</span>
-      <span class="zh" lang="zh">7 個專案 · 5 個展示</span>
+      <span class="en" lang="en" id="meta-count-en">7 projects · 5 live demos</span>
+      <span class="zh" lang="zh" id="meta-count-zh">7 個專案 · 5 個展示</span>
     </div>
   </header>
+
+  <section class="filters" id="filters" aria-label="Filters" hidden>
+    <div class="cats" role="group" aria-label="Category"></div>
+    <div class="fgroup" data-group="platform">
+      <span class="label"><span class="en" lang="en">Platform</span><span class="zh" lang="zh">平台</span></span>
+      <div class="chips" role="group" aria-label="Platform"></div>
+    </div>
+    <div class="fgroup" data-group="access">
+      <span class="label"><span class="en" lang="en">How to try</span><span class="zh" lang="zh">展示方式</span></span>
+      <div class="chips" role="group" aria-label="How to try"></div>
+    </div>
+    <details class="fgroup" data-group="tag">
+      <summary class="label"><span class="en" lang="en">Tech tags</span><span class="zh" lang="zh">技術標籤</span><span class="picked"></span></summary>
+      <div class="chips" role="group" aria-label="Tech tags"></div>
+    </details>
+    <div class="filter-status">
+      <span class="count" aria-live="polite"></span>
+      <button type="button" class="clear" hidden><span class="en" lang="en">Clear filters</span><span class="zh" lang="zh">清除篩選</span></button>
+    </div>
+  </section>
 
   <nav class="index" aria-label="Projects">
     <span class="eyebrow"><span class="en" lang="en">Jump to</span><span class="zh" lang="zh">快速跳轉</span></span>
@@ -436,7 +496,7 @@ body[data-lang="zh"] .en { display: none !important; }
 
   <main>
     <!-- fireless-war -->
-    <article class="project" id="fireless-war">
+    <article class="project" id="fireless-war" data-category="web system" data-platform="" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">無火戰爭</span><span class="zh" lang="zh">fireless-war</span></span>
@@ -488,7 +548,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- zh-cn-to-tw -->
-    <article class="project" id="zh-cn-to-tw">
+    <article class="project" id="zh-cn-to-tw" data-category="desktop" data-platform="windows macos" data-access="auth">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">繁化助手</span><span class="zh" lang="zh">zh-cn-to-tw</span></span>
@@ -544,7 +604,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- boo-king-king -->
-    <article class="project" id="boo-king-king">
+    <article class="project" id="boo-king-king" data-category="web" data-platform="line-bot" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">步經徑</span><span class="zh" lang="zh">boo-king-king</span></span>
@@ -596,7 +656,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- group-judge -->
-    <article class="project" id="group-judge">
+    <article class="project" id="group-judge" data-category="system" data-platform="line-bot" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">小判官</span><span class="zh" lang="zh">group-judge</span></span>
@@ -654,7 +714,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- mama-fufood -->
-    <article class="project" id="mama-fufood">
+    <article class="project" id="mama-fufood" data-category="mobile" data-platform="android" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">媽媽記副食品</span><span class="zh" lang="zh">mama-fufood</span></span>
@@ -710,7 +770,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- all-mo-diary -->
-    <article class="project" id="all-mo-diary">
+    <article class="project" id="all-mo-diary" data-category="mobile" data-platform="android" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">全心日記</span><span class="zh" lang="zh">all-mo-diary</span></span>
@@ -765,7 +825,7 @@ body[data-lang="zh"] .en { display: none !important; }
       <figure class="shot"><img src="img/all-mo-diary.png" alt="all-mo-diary editor screen / 全心日記編輯畫面" loading="lazy"></figure>
     </article>
 
-    <article class="project" id="cam-board">
+    <article class="project" id="cam-board" data-category="desktop mobile" data-platform="android macos" data-access="open">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">鄉民看板</span><span class="zh" lang="zh">cam-board</span></span>
@@ -825,6 +885,10 @@ body[data-lang="zh"] .en { display: none !important; }
       </div>
       <figure class="shot"><img src="img/cam-board.png" alt="cam-board phone and Mac app screens / 鄉民看板與看板的鄉民操作畫面" loading="lazy"></figure>
     </article>
+    <p class="empty" hidden>
+      <span class="en" lang="en">No project matches these filters.</span>
+      <span class="zh" lang="zh">沒有符合的專案。</span>
+    </p>
   </main>
 
   <footer>ai-side-projects · Arthur Shen</footer>
