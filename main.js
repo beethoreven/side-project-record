@@ -3,9 +3,10 @@
 
   /* ---------- vocabulary ----------
      Each project's <article> lists its keys in data-category / data-platform / data-access
-     (space-separated). Tech tags come from the card's own .tags list. A category or chip
-     only appears when at least one project uses it, so firmware stays hidden until a
-     firmware project is tagged. */
+     (space-separated). Tech tags come from the card's own .tags list; a page without the
+     tech-tag group (other-projects.html) simply has none. A category or chip only appears
+     when at least one project uses it, so firmware stays hidden until a firmware project
+     is tagged. Shared by index.html and other-projects.html. */
   var CATEGORIES = [
     { key: 'web',      en: 'Website',     zh: '網站' },
     { key: 'desktop',  en: 'Desktop App', zh: '桌面版 App' },
@@ -14,6 +15,7 @@
     { key: 'firmware', en: 'Firmware',    zh: '韌體' }
   ];
   var PLATFORMS = [
+    { key: 'web',      en: 'Web',      zh: 'Web' },
     { key: 'android',  en: 'Android',  zh: 'Android' },
     { key: 'ios',      en: 'iOS',      zh: 'iOS' },
     { key: 'windows',  en: 'Windows',  zh: 'Windows' },
@@ -61,11 +63,13 @@
   /* ---------- meta counts ---------- */
   (function () {
     var n = projects.length;
-    var demos = projects.filter(function (p) { return p.keys.indexOf('a:demo') !== -1; }).length;
+    function having(key) { return projects.filter(function (p) { return p.keys.indexOf(key) !== -1; }).length; }
+    var demos = having('a:demo');
+    var open = having('a:open');
     var en = document.getElementById('meta-count-en');
     var zh = document.getElementById('meta-count-zh');
-    if (en) en.textContent = n + ' projects · ' + demos + ' live demos';
-    if (zh) zh.textContent = n + ' 個專案 · ' + demos + ' 個展示';
+    if (en) en.textContent = n + ' projects · ' + demos + ' live demos · ' + open + ' free to use';
+    if (zh) zh.textContent = n + ' 個專案 · ' + demos + ' 個展示 · ' + open + ' 個可直接操作';
   })();
 
   /* ---------- state + URL ----------
@@ -89,8 +93,13 @@
 
   /* ---------- language ---------- */
   var tabs = document.querySelectorAll('.switch button');
+  /* links to the other page (.page-link) carry the language along */
+  var pageLinks = Array.prototype.map.call(document.querySelectorAll('a.page-link'), function (a) {
+    return { el: a, base: a.getAttribute('href') };
+  });
   function setLang(lang) {
     state.lang = lang;
+    pageLinks.forEach(function (l) { l.el.setAttribute('href', lang === 'zh' ? l.base + '?lang=zh' : l.base); });
     body.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hant' : 'en');
     tabs.forEach(function (b) {
@@ -104,10 +113,11 @@
   /* ---------- filters ---------- */
   var bar = document.getElementById('filters');
   var catBox = bar.querySelector('.cats');
+  var catLink = catBox.querySelector('.page-link');
   var countEl = bar.querySelector('.count');
   var clearBtn = bar.querySelector('.clear');
   var tagDetails = bar.querySelector('details[data-group="tag"]');
-  var pickedEl = tagDetails.querySelector('.picked');
+  var pickedEl = tagDetails ? tagDetails.querySelector('.picked') : null;
   var emptyEl = document.querySelector('main .empty');
   var catButtons = [];
   var chips = [];
@@ -125,12 +135,13 @@
     bilingual(b, c.en, c.zh);
     var num = el('span', 'num'); num.textContent = n; b.appendChild(num);
     b.addEventListener('click', function () { state.cat = c.key; apply(); writeUrl(); });
-    catBox.appendChild(b);
+    catBox.insertBefore(b, catLink);
     catButtons.push(b);
   });
 
   function addChips(group, items) {
     var box = bar.querySelector('[data-group="' + group + '"] .chips');
+    if (!box) return;
     items.forEach(function (it) {
       if (!projects.some(function (p) { return p.keys.indexOf(it.key) !== -1; })) return;
       var b = el('button', 'chip');
@@ -178,10 +189,11 @@
       c.el.hidden = !on && !inCat.some(function (p) { return p.keys.indexOf(c.key) !== -1; });
     });
     ['platform', 'access', 'tag'].forEach(function (g) {
-      bar.querySelector('[data-group="' + g + '"]').hidden = !chips.some(function (c) { return c.group === g && !c.el.hidden; });
+      var box = bar.querySelector('[data-group="' + g + '"]');
+      if (box) box.hidden = !chips.some(function (c) { return c.group === g && !c.el.hidden; });
     });
     var tagCount = state.picked.filter(function (k) { return k.indexOf('t:') === 0; }).length;
-    pickedEl.textContent = tagCount ? '(' + tagCount + ')' : '';
+    if (pickedEl) pickedEl.textContent = tagCount ? '(' + tagCount + ')' : '';
 
     var shown = 0;
     projects.forEach(function (p) {
@@ -232,7 +244,7 @@
         if (known.indexOf(k) !== -1 && state.picked.indexOf(k) === -1) state.picked.push(k);
       });
     });
-    if (state.picked.some(function (k) { return k.indexOf('t:') === 0; })) tagDetails.open = true;
+    if (tagDetails && state.picked.some(function (k) { return k.indexOf('t:') === 0; })) tagDetails.open = true;
     bar.hidden = false;
     apply();
     if (isLangHash(location.hash) || location.search) writeUrl();

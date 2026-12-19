@@ -2,7 +2,7 @@
 
 ## side-project-record — 個人專案作品集
 
-一頁式的作品集網站，介紹幾個個人專案：每個專案做什麼、用了哪些設計、怎麼試用。這份文件分成兩個獨立的部分，請依需求閱讀:
+作品集網站，介紹幾個個人專案：每個專案做什麼、用了哪些設計、怎麼試用。這份文件分成兩個獨立的部分，請依需求閱讀:
 
 - **[專案報告](#專案報告)**：網站的結構與設計
 - **[架設 SOP](#架設-sop)**：在本機預覽、部署到 GitHub Pages 的步驟
@@ -17,11 +17,13 @@
 
 一個靜態網頁，每個專案一張卡片，附展示影片、說明與示範連結。內容有中文與英文兩種語言。
 
+主頁 `index.html` 放主要專案，每張卡片有展示影片、技術標籤、開發動機與實作內容。分類頁籤最右邊的連結通到 `other-projects.html`「其他小專案」：為了解決某個問題做的小專案，卡片只有一張 16:9 的圖、簡述、開發動機與公開頁面，沒有技術標籤、實作內容與 repo 連結。兩頁共用 `style.css` 與 `main.js`。
+
 語言切換之下是分類頁籤（網站、桌面版 App、行動版 App、系統、韌體），再下面是篩選器（平台、展示方式、技術標籤）。分類一次選一個；篩選器可以複選，專案只要符合其中一個就會顯示。
 
 ### 系統架構
 
-沒有建置步驟、沒有套件：`index.html`、`main.js` 與展示影片直接由 GitHub Pages 從 `main` 分支發布。
+沒有建置步驟、沒有套件：兩個 HTML 頁面、`style.css`、`main.js`、展示影片與圖片直接由 GitHub Pages 從 `main` 分支發布。
 
 ### 設計重點
 
@@ -35,9 +37,12 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `index.html` | 整頁內容（中英文）與 CSP |
-| `main.js` | 語言切換、分類與篩選 |
-| `video/` | 各專案的展示影片（`<專案 id>.mp4`）與封面圖（`<專案 id>.jpg`） |
+| `index.html` | 主要專案頁（中英文）與 CSP |
+| `other-projects.html` | 其他小專案頁（中英文）與 CSP；檔案裡有一張卡片範本 |
+| `style.css` | 兩頁共用的樣式 |
+| `main.js` | 兩頁共用：語言切換、分類與篩選、上方的計數 |
+| `video/` | 主要專案的展示影片（`<專案 id>.mp4`）與封面圖（`<專案 id>.jpg`） |
+| `images/` | 其他小專案的圖片（`<專案 id>.jpg`，1600×900） |
 | `favicon.png` | 網站圖示 |
 
 ### 已知限制
@@ -65,7 +70,7 @@ python3 -m http.server 8000
 | 屬性 | 代號 |
 |---|---|
 | `data-category` | `web` 網站、`desktop` 桌面版 App、`mobile` 行動版 App、`system` 系統、`firmware` 韌體 |
-| `data-platform` | `android`、`ios`、`windows`、`macos`、`line-bot` |
+| `data-platform` | `web`（用瀏覽器就能開）、`android`、`ios`、`windows`、`macos`、`line-bot` |
 | `data-access` | `demo` 訪客 Demo、`auth` 需授權操作、`open` 可直接操作 |
 
 展示影片轉成 H.264 的 MP4（720p 左右），放成 `video/<專案 id>.mp4`，再從影片截一張畫面當封面：
@@ -76,6 +81,12 @@ ffmpeg -i 原始影片 -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -a
 
 ```bash
 ffmpeg -ss 8 -i video/<專案 id>.mp4 -frames:v 1 -q:v 4 video/<專案 id>.jpg
+```
+
+其他小專案不放影片，改放一張 16:9 的圖，縮成 1600×900 的 JPG：
+
+```bash
+ffmpeg -i 原始圖片 -vf "scale=1600:900" -q:v 4 images/<專案 id>.jpg
 ```
 
 另外在「快速跳轉」加一個連到 `#<專案 id>` 的項目，篩選時它會跟著卡片一起隱藏。要新增代號，改 `main.js` 開頭的清單。
@@ -92,7 +103,7 @@ ffmpeg -ss 8 -i video/<專案 id>.mp4 -frames:v 1 -q:v 4 video/<專案 id>.jpg
 
 ## side-project-record — personal project portfolio
 
-A one-page portfolio site introducing several personal projects: what each does, the design choices behind it, and how to try it. This document has two independent parts; read whichever you need:
+A portfolio site introducing several personal projects: what each does, the design choices behind it, and how to try it. This document has two independent parts; read whichever you need:
 
 - **[Project Report](#project-report)**: how the site is built and why
 - **[Setup Guide](#setup-guide)**: previewing locally and deploying to GitHub Pages
@@ -107,11 +118,13 @@ The two parts are deliberately separate; the report is background, the guide is 
 
 A static page with one card per project: a demo video, a description and demo links. The content is in Chinese and English.
 
+The main page, `index.html`, holds the main projects; each card has a demo video, tech tags, why it was built and what was built. The link at the right end of the category tabs leads to `other-projects.html`, "Other Small Projects": small projects built to solve a problem, whose cards carry only a 16:9 picture, a short description, why it was built and its public page, with no tech tags, no "what I built" and no repo link. Both pages share `style.css` and `main.js`.
+
 Below the language switch are category tabs (Website, Desktop App, Mobile App, System, Firmware) and then filters (platform, how to try, tech tags). One category is picked at a time; filters can be combined, and a project shows if it matches any one of them.
 
 ### Architecture
 
-No build step and no packages: `index.html`, `main.js` and the demo videos are published by GitHub Pages straight from the `main` branch.
+No build step and no packages: the two HTML pages, `style.css`, `main.js`, the demo videos and pictures are published by GitHub Pages straight from the `main` branch.
 
 ### Design Notes
 
@@ -125,9 +138,12 @@ No build step and no packages: `index.html`, `main.js` and the demo videos are p
 
 | Path | Content |
 |---|---|
-| `index.html` | The whole page (Chinese and English) and the CSP |
-| `main.js` | Language switch, categories and filters |
-| `video/` | Each project's demo video (`<project id>.mp4`) and poster (`<project id>.jpg`) |
+| `index.html` | The main projects page (Chinese and English) and the CSP |
+| `other-projects.html` | The other small projects page (Chinese and English) and the CSP; the file holds a card template |
+| `style.css` | Styles shared by both pages |
+| `main.js` | Shared by both pages: language switch, categories and filters, the counts at the top |
+| `video/` | The main projects' demo videos (`<project id>.mp4`) and posters (`<project id>.jpg`) |
+| `images/` | The other small projects' pictures (`<project id>.jpg`, 1600×900) |
 | `favicon.png` | Site icon |
 
 ### Known Limitations
@@ -155,7 +171,7 @@ Give the new project's `<article class="project">` three attributes, using the k
 | Attribute | Keys |
 |---|---|
 | `data-category` | `web` Website, `desktop` Desktop App, `mobile` Mobile App, `system` System, `firmware` Firmware |
-| `data-platform` | `android`, `ios`, `windows`, `macos`, `line-bot` |
+| `data-platform` | `web` (opens in a browser), `android`, `ios`, `windows`, `macos`, `line-bot` |
 | `data-access` | `demo` Guest demo, `auth` Requires access, `open` Free to use |
 
 Convert the demo video to an H.264 MP4 (around 720p) saved as `video/<project id>.mp4`, then grab one frame as its poster:
@@ -166,6 +182,12 @@ ffmpeg -i source-video -vf "scale=-2:720,format=yuv420p" -c:v libx264 -crf 26 -a
 
 ```bash
 ffmpeg -ss 8 -i video/<project id>.mp4 -frames:v 1 -q:v 4 video/<project id>.jpg
+```
+
+Other small projects get a 16:9 picture instead of a video, scaled to a 1600×900 JPG:
+
+```bash
+ffmpeg -i source-image -vf "scale=1600:900" -q:v 4 images/<project id>.jpg
 ```
 
 Also add an entry linking to `#<project id>` under "Jump to"; it hides along with the card when filtered. To add a new key, edit the lists at the top of `main.js`.

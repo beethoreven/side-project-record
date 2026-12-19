@@ -8,374 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<style>
-/* Layout: sticky top bar with language switch, serif masthead, then one wide card per project (demo video on top, text below). Palette: blush pink ground, goose-yellow highlights. */
-:root {
-  --bg:          #FFF3F1;
-  --surface:     #FFFDFB;
-  --surface-alt: #FCE6E4;
-  --ink:         #3A2226;
-  --ink-soft:    #6A4A50;
-  --ink-faint:   #86666C;
-  --rule:        #F2D6D4;
-  --rule-strong: #E6BDBB;
-  --accent:      #B0405F;
-  --accent-ink:  #8A2C47;
-  --accent-soft: #FBDDE3;
-  --goose:       #F8DD62;
-  --goose-soft:  #FFF1B0;
-  --goose-line:  #E9CD4F;
-  --on-goose:    #3A2226;
-  --shadow:      0 1px 2px rgba(90, 40, 50, .06), 0 10px 28px -14px rgba(120, 50, 70, .28);
-  --serif: "Noto Serif TC", Georgia, "Times New Roman", serif;
-  --sans:  "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
-  --mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:          #1E1416;
-    --surface:     #291B1E;
-    --surface-alt: #32212A;
-    --ink:         #F8E9EA;
-    --ink-soft:    #D3B8BC;
-    --ink-faint:   #AA8D92;
-    --rule:        #432C32;
-    --rule-strong: #5C3E45;
-    --accent:      #F29BB5;
-    --accent-ink:  #F7B9CC;
-    --accent-soft: #3C2330;
-    --goose:       #F6D96B;
-    --goose-soft:  #3D3519;
-    --goose-line:  #6B5A1F;
-    --on-goose:    #2A1A1D;
-    --shadow:      0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .65);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:          #1E1416;
-  --surface:     #291B1E;
-  --surface-alt: #32212A;
-  --ink:         #F8E9EA;
-  --ink-soft:    #D3B8BC;
-  --ink-faint:   #AA8D92;
-  --rule:        #432C32;
-  --rule-strong: #5C3E45;
-  --accent:      #F29BB5;
-  --accent-ink:  #F7B9CC;
-  --accent-soft: #3C2330;
-  --goose:       #F6D96B;
-  --goose-soft:  #3D3519;
-  --goose-line:  #6B5A1F;
-  --on-goose:    #2A1A1D;
-  --shadow:      0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .65);
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-/* Classes below set display, which would beat the browser's own [hidden] rule. */
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 96px;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  z-index: 20;
-  background: var(--bg);
-}
-p { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-.wrap { max-width: 1040px; margin: 0 auto; }
-
-/* ---------- top bar ---------- */
-.topbar {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-.topbar .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 12px;
-}
-.mark {
-  font-family: var(--serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-  min-width: 0;
-}
-.switch {
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  background: var(--surface-alt);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-.switch button {
-  font: 600 13px/1 var(--sans);
-  color: var(--ink-soft);
-  background: transparent;
-  border: 0;
-  border-radius: 3px;
-  padding: 7px 16px;
-  cursor: pointer;
-}
-.switch button:hover { color: var(--ink); }
-.switch button[aria-selected="true"] {
-  background: var(--goose);
-  color: var(--on-goose);
-}
-
-/* ---------- masthead ---------- */
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-header.masthead { display: flex; flex-direction: column; gap: 18px; padding-block: 64px 8px; }
-h1, h2 {
-  font-family: var(--serif);
-  font-weight: 700;
-  text-wrap: balance;
-  margin: 0;
-  line-height: 1.3;
-}
-h1 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -.01em; max-width: 20ch; }
-.lede { font-size: 18px; line-height: 1.7; color: var(--ink-soft); max-width: 60ch; }
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule-strong);
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--ink-faint);
-}
-.meta a { font-weight: 500; }
-
-/* ---------- filters ---------- */
-.filters { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
-.cats { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-.cats button {
-  font: 600 14px/1 var(--sans);
-  color: var(--ink-soft);
-  background: var(--surface-alt);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: 9px 14px;
-  cursor: pointer;
-}
-.cats button:hover { color: var(--ink); border-color: var(--rule-strong); }
-.cats button[aria-pressed="true"] { background: var(--goose); border-color: var(--goose-line); color: var(--on-goose); }
-.cats .num, .picked { font-family: var(--mono); font-size: 12px; font-weight: 500; margin-left: 6px; opacity: .75; }
-.fgroup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
-.fgroup > .label { flex: none; min-width: 7.5em; }
-details.fgroup { display: block; }
-details.fgroup summary { cursor: pointer; width: fit-content; }
-details.fgroup .chips { margin-top: 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  font: 500 12px/1.5 var(--mono);
-  color: var(--ink-soft);
-  background: transparent;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  padding: 3px 11px;
-  cursor: pointer;
-}
-.chip:hover { border-color: var(--accent); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-.filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
-.clear { font: 600 12.5px/1 var(--sans); color: var(--accent); background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.empty { padding: 32px; text-align: center; color: var(--ink-soft); background: var(--surface); border: 1px dashed var(--rule-strong); border-radius: 3px; }
-
-/* ---------- index ---------- */
-nav.index { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
-.index ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
-}
-.index a {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  height: 100%;
-  padding: 14px 16px;
-  text-decoration: none;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-bottom: 3px solid var(--goose);
-  border-radius: 3px;
-  transition: border-color .15s, transform .15s;
-}
-.index a:hover { border-color: var(--accent); border-bottom-color: var(--accent); transform: translateY(-2px); }
-.index .n { font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1.4; }
-.index .s { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); line-height: 1.5; overflow-wrap: anywhere; }
-
-/* ---------- project cards ---------- */
-main { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
-.project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--goose);
-  border-radius: 3px;
-  box-shadow: var(--shadow);
-  scroll-margin-top: 84px;
-}
-.content { padding: 30px 32px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.head h2 { font-size: 26px; overflow-wrap: anywhere; }
-.head .desc { font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
-.tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .02em;
-  line-height: 1.5;
-  padding: 2px 8px;
-  border-radius: 2px;
-  background: var(--goose-soft);
-  border: 1px solid var(--goose-line);
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-.label {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-.motive { padding: 16px 18px; background: var(--surface-alt); border: 1px solid var(--rule-strong); border-radius: 3px; }
-.why { margin-top: 8px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
-.why ol { margin: 0; padding-left: 22px; }
-ul.points { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.points li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
-.points li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: .72em;
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  background: var(--accent);
-}
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-}
-.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 700 14px/1 var(--sans);
-  text-decoration: none;
-  color: var(--on-goose);
-  background: var(--goose);
-  border: 1px solid var(--goose-line);
-  border-radius: 3px;
-  padding: 11px 18px;
-  transition: background .15s;
-}
-.btn:hover { background: var(--goose-soft); }
-.url { font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); overflow-wrap: anywhere; min-width: 0; }
-.repo-k {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  background: var(--accent-soft);
-  border-radius: 2px;
-  padding: 3px 10px;
-}
-.repo-url { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
-
-/* demo video, full width above the text */
-.shot {
-  order: -1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  margin: 0;
-  background: var(--surface-alt);
-  border-bottom: 1px solid var(--rule);
-  min-width: 0;
-}
-.shot video {
-  /* width/height attributes give the aspect ratio, so the space is reserved before the video loads */
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 520px;
-  object-fit: contain;
-  background: #000;
-  border: 1px solid var(--rule-strong);
-  border-radius: 3px;
-  box-shadow: 0 10px 24px -12px rgba(90, 40, 50, .4);
-}
-
-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule-strong); font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
-
-/* language switch */
-body[data-lang="en"] .zh { display: none !important; }
-body[data-lang="zh"] .en { display: none !important; }
-
-@media (max-width: 820px) {
-  .shot { padding: 14px; }
-  .shot video { max-height: 360px; }
-  .content { padding: 22px 20px; }
-  header.masthead { padding-block: 44px 8px; }
-  main { margin-top: 40px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .index a, .btn { transition: none; }
-  .index a:hover { transform: none; }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 
 <body data-lang="en">
 <div class="topbar">
@@ -403,13 +36,13 @@ body[data-lang="zh"] .en { display: none !important; }
       <span>
         <span class="en" lang="en">GitHub </span><span class="zh" lang="zh">GitHub </span><a href="https://github.com/beethoreven?tab=repositories&q=&type=&language=&sort=name" target="_blank" rel="noopener">github.com/beethoreven</a>
       </span>
-      <span class="en" lang="en" id="meta-count-en">8 projects · 3 live demos</span>
-      <span class="zh" lang="zh" id="meta-count-zh">8 個專案 · 3 個展示</span>
+      <span class="en" lang="en" id="meta-count-en">8 projects · 3 live demos · 3 free to use</span>
+      <span class="zh" lang="zh" id="meta-count-zh">8 個專案 · 3 個展示 · 3 個可直接操作</span>
     </div>
   </header>
 
   <section class="filters" id="filters" aria-label="Filters" hidden>
-    <div class="cats" role="group" aria-label="Category"></div>
+    <div class="cats" role="group" aria-label="Category"><a class="page-link" href="other-projects.html"><span class="en" lang="en">Other small projects →</span><span class="zh" lang="zh">其他小專案 →</span></a></div>
     <div class="fgroup" data-group="platform">
       <span class="label"><span class="en" lang="en">Platform</span><span class="zh" lang="zh">平台</span></span>
       <div class="chips" role="group" aria-label="Platform"></div>
@@ -444,7 +77,7 @@ body[data-lang="zh"] .en { display: none !important; }
 
   <main>
     <!-- fireless-war -->
-    <article class="project" id="fireless-war" data-category="web system" data-platform="" data-access="demo">
+    <article class="project" id="fireless-war" data-category="web system" data-platform="web" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">無火戰爭</span><span class="zh" lang="zh">fireless-war</span></span>
@@ -552,7 +185,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- boo-king-king -->
-    <article class="project" id="boo-king-king" data-category="web" data-platform="line-bot" data-access="demo">
+    <article class="project" id="boo-king-king" data-category="web" data-platform="web line-bot" data-access="demo">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">步經徑</span><span class="zh" lang="zh">boo-king-king</span></span>
@@ -735,11 +368,13 @@ body[data-lang="zh"] .en { display: none !important; }
             <p>Some people who treasure the little moments of life wish they could record every one of them, with photos, videos or words. They usually have one thing in common: their phones are always full of photos and videos.</p>
             <p>Diary and note apps with all kinds of text features have long existed. What All Moment Diary wants to solve is making recording effortless. We designed several mechanisms to keep the app's own footprint in check, and photos and videos can be stored in the cloud so they don't take up phone space, making it easy to write a diary without worrying that it will fill up the phone.</p>
             <p>Photos and videos still need to be tidied regularly by the user, though; that is outside our scope.</p>
+            <p>While gathering users' suggestions, we realized that some people who keep a diary are in regular counseling, and that is why they write one. For them, a record of their mood matters a great deal and has to be clear at a glance. So we added mood tags as a feature and show them on the calendar.</p>
           </div>
           <div class="why zh" lang="zh">
             <p>有些重視生活點滴的人，恨不得將生活的每一個片段，都透過拍照、錄影、或撰寫文字記錄下來。而這些人通常都有一個特質：手機常態都被照片或影片塞爆。</p>
             <p>早就有人開發過有多種文字功能的日記或筆記APP，而全心日記想解決的，是輕鬆記錄這件事。我們用了多種機制設計，盡量控制這個APP本身佔據的容量，圖片與影片也可以放上雲端、不佔手機空間，藉此來使撰寫日記這件事變得輕鬆，不必擔心日記塞爆手機。</p>
             <p>但照片或影片還是要使用者定期整理，這不在我們功能範疇上。</p>
+            <p>在廣納使用者建議時，意識到使用日記的族群中，有些人是固定接受諮商，所以有寫日記的需求。對他們來說，心情紀錄非常重要，且必須一目瞭然。因此將心情標籤也加入功能，且顯示在行事曆上。</p>
           </div>
         </div>
         <div>
@@ -747,11 +382,13 @@ body[data-lang="zh"] .en { display: none !important; }
           <ul class="points en" lang="en">
             <li>Compressed videos on the phone before storing them, using the phone's built-in encoder rather than bundling one in the app, to save space.</li>
             <li>Offered free, commercially usable fonts that users can choose to install, pre-compressed by sharing stroke outlines between characters to about half their size. The app also flags characters a font lacks.</li>
+            <li>Added mood tags that show on the calendar, so mood changes are clear at a glance.</li>
             <li>Merged the backends of several personal projects into one Router Backend. Its structure keeps permissions and data from crossing between projects, so one service serves them all and saves Render's free service quota.</li>
           </ul>
           <ul class="points zh" lang="zh">
             <li>使用手機內建的編碼器，在手機端壓縮影片才儲存，不另外包進 App，減少空間消耗。</li>
             <li>提供提前進行「共用筆畫輪廓壓縮」的可商用免費的字體讓使用者自行安裝。字體檔約為原本的一半，且不強迫使用者安裝，還有缺字提醒。</li>
+            <li>加入心情標籤紀錄顯示於行事曆，心情變化一目瞭然。</li>
             <li>多個個人專案的後端合併成同一個Router Backend。從結構上切割權限與資料的跨越，於應用上實現一個service服務多個專案，節省Render的免費service額度。</li>
           </ul>
         </div>
@@ -835,7 +472,7 @@ body[data-lang="zh"] .en { display: none !important; }
     </article>
 
     <!-- arthur-drive -->
-    <article class="project" id="arthur-drive" data-category="web desktop mobile system" data-platform="android windows macos" data-access="auth">
+    <article class="project" id="arthur-drive" data-category="web desktop mobile system" data-platform="web android windows macos" data-access="auth">
       <div class="content">
         <div class="head">
           <span class="eyebrow"><span class="en" lang="en">阿舍雲端硬碟</span><span class="zh" lang="zh">arthur-drive</span></span>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arthur Shen Other Small Projects</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<body data-lang="en">
+<div class="topbar">
+  <div class="wrap">
+    <span class="mark">Arthur Shen</span>
+    <div class="switch" role="tablist" aria-label="Language">
+      <button type="button" role="tab" aria-selected="true" data-set="en">English</button>
+      <button type="button" role="tab" aria-selected="false" data-set="zh">中文</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="masthead">
+    <span class="eyebrow"><span class="en" lang="en">Other Small Projects</span><span class="zh" lang="zh">其他小專案</span></span>
+    <h1>
+      <span class="en" lang="en">Arthur Shen's Other Small Project Records</span>
+      <span class="zh" lang="zh">其他小 Project 紀錄</span>
+    </h1>
+    <p class="lede">
+      <span class="en" lang="en">The projects listed here were each built to solve a problem. No special techniques or architectural thinking went into them, so I don't share the repos as references. If you're interested, they are all public on GitHub.</span>
+      <span class="zh" lang="zh">此處列出的專案皆為解決各種問題所開發，開發過程中沒有使用特別的技術或結構思維，不特別分享repo做參考。如有興趣，都放在公開github上。</span>
+    </p>
+    <div class="meta">
+      <span>
+        <span class="en" lang="en">GitHub </span><span class="zh" lang="zh">GitHub </span><a href="https://github.com/beethoreven?tab=repositories&q=&type=&language=&sort=name" target="_blank" rel="noopener">github.com/beethoreven</a>
+      </span>
+      <span class="en" lang="en" id="meta-count-en"></span>
+      <span class="zh" lang="zh" id="meta-count-zh"></span>
+    </div>
+  </header>
+
+  <!-- No tech-tag group on this page; main.js skips groups that are not here. -->
+  <section class="filters" id="filters" aria-label="Filters" hidden>
+    <div class="cats" role="group" aria-label="Category"><a class="page-link" href="./"><span class="en" lang="en">← Main projects</span><span class="zh" lang="zh">← 主要專案</span></a></div>
+    <div class="fgroup" data-group="platform">
+      <span class="label"><span class="en" lang="en">Platform</span><span class="zh" lang="zh">平台</span></span>
+      <div class="chips" role="group" aria-label="Platform"></div>
+    </div>
+    <div class="fgroup" data-group="access">
+      <span class="label"><span class="en" lang="en">How to try</span><span class="zh" lang="zh">展示方式</span></span>
+      <div class="chips" role="group" aria-label="How to try"></div>
+    </div>
+    <div class="filter-status">
+      <span class="count" aria-live="polite"></span>
+      <button type="button" class="clear" hidden><span class="en" lang="en">Clear filters</span><span class="zh" lang="zh">清除篩選</span></button>
+    </div>
+  </section>
+
+  <nav class="index" aria-label="Projects">
+    <span class="eyebrow"><span class="en" lang="en">Jump to</span><span class="zh" lang="zh">快速跳轉</span></span>
+    <ul>
+    </ul>
+  </nav>
+
+  <main>
+    <!--
+      Card for this page. Compared with index.html: a 16:9 picture (images/<id>.jpg, 1600×900)
+      instead of a video, no tech tags, no "What I built", and no repo link. Drop the .links
+      block when the project has no public page.
+
+    <article class="project" id="<id>" data-category="..." data-platform="..." data-access="...">
+      <div class="content">
+        <div class="head">
+          <span class="eyebrow"><span class="en" lang="en">中文名稱</span><span class="zh" lang="zh"><id></span></span>
+          <h2><span class="en" lang="en"><id></span><span class="zh" lang="zh">中文名稱</span></h2>
+          <p class="desc">
+            <span class="en" lang="en">...</span>
+            <span class="zh" lang="zh">...</span>
+          </p>
+        </div>
+        <div class="motive">
+          <span class="label"><span class="en" lang="en">Why I built it</span><span class="zh" lang="zh">開發動機</span></span>
+          <div class="why en" lang="en"><p>...</p></div>
+          <div class="why zh" lang="zh"><p>...</p></div>
+        </div>
+        <div class="links">
+          <div class="link-row en" lang="en">
+            <a class="btn" href="https://..." target="_blank" rel="noopener">... <span aria-hidden="true">↗</span></a>
+            <span class="url">...</span>
+          </div>
+          <div class="link-row zh" lang="zh">
+            <a class="btn" href="https://..." target="_blank" rel="noopener">... <span aria-hidden="true">↗</span></a>
+            <span class="url">...</span>
+          </div>
+        </div>
+      </div>
+      <figure class="shot"><img src="images/<id>.jpg" width="1600" height="900" alt="<id> / 中文名稱" loading="lazy" decoding="async"></figure>
+    </article>
+    -->
+
+    <p class="empty" hidden>
+      <span class="en" lang="en">No project matches these filters.</span>
+      <span class="zh" lang="zh">沒有符合的專案。</span>
+    </p>
+  </main>
+
+  <footer>ai-side-projects · Arthur Shen</footer>
+</div>
+
+<script src="main.js"></script>
+</body>
